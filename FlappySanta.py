@@ -19,7 +19,21 @@ def movepipes(pipes, speed, dt):
 def genpipes(pipes):
     if pipes[0].x <= -pipes[0].width:
         pipes.pop(0)
-        pipes.append(entities.pipe(pipes[-1].x + 360, random.randint(100, 620)))
+        
+        lastpipe = pipes[-1]
+        maxdiff = 1000
+        
+        #calculate the distance to bottom and top of screen
+        lower = screen.get_height() - lastpipe.y - lastpipe.gap/2
+        upper = lastpipe.y + lastpipe.gap/2
+        
+        if lower > maxdiff:
+            lower = maxdiff
+        if upper > maxdiff:
+            upper = maxdiff
+            
+        new_y = random.randint(int(lastpipe.y - upper), int(lastpipe.y + lower))
+        pipes.append(entities.pipe(lastpipe.x + 360, new_y))
 
 
 def drawpipes(pipes):
